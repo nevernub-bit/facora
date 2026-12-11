@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FACORA — Orçar nunca foi tão simples</title>
+  <meta name="description" content="FACORA: crie orçamentos e propostas comerciais profissionais em poucos minutos. Personalize com a identidade da sua empresa e gere PDFs prontos para enviar.">
+  <meta name="theme-color" content="#102A43">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ===================== SITE INSTITUCIONAL ===================== -->
+<div id="site">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="FACORA, página inicial">
+        <img class="brand-logo" src="assets/brand/facora-logo.svg" alt="FACORA — Orçar nunca foi tão simples." width="206" height="52">
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <a href="#beneficios">Vantagens</a>
+        <a href="#demonstracao">Demonstração</a>
+        <a href="#como-funciona">Como funciona</a>
+        <button class="btn btn-primary btn-sm" data-open-app>Criar orçamento</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Para empresas da construção civil</span>
+          <div class="free-badge">
+            <span class="free-tag">100% GRATUITO</span>
+            <p class="free-copy">Crie, personalize e compartilhe seus orçamentos profissionais sem pagar nada.</p>
+            <ul class="free-points">
+              <li>Sem mensalidade</li>
+              <li>Sem custo por orçamento</li>
+              <li>Sem cadastro obrigatório</li>
+            </ul>
+          </div>
+          <h1>Seus orçamentos profissionais em poucos minutos.</h1>
+          <p class="hero-signature">Orçar nunca foi tão simples.</p>
+          <p class="hero-sub">Crie propostas comerciais organizadas, personalize com a identidade da sua empresa e gere PDFs prontos para enviar aos seus clientes.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" data-open-app>Criar meu orçamento</button>
+            <a class="btn btn-ghost btn-lg" href="#demonstracao">Ver demonstração</a>
+          </div>
+          <p class="free-hint">100% gratuito • Sem mensalidade • Sem limites de utilização</p>
+          <ul class="hero-points">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Sem cadastro e sem instalação</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Download imediato do PDF</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="mini-sheet">
+            <div class="mini-sheet-top">
+              <div class="mini-logo">&#9647;</div>
+              <div class="mini-co">
+                <strong>Construtora Almeida</strong>
+                <span>CNPJ 12.345.678/0001-90</span>
+                <span>(11) 98765-4321 · contato@almeida.com.br</span>
+              </div>
+              <div class="mini-number"><span>ORÇAMENTO</span><strong>2026-0001</strong></div>
+            </div>
+            <div class="mini-band">
+              <div><span class="mini-line w70"></span><span class="mini-line w40"></span></div>
+              <div class="mini-total-chip">R$ 18.450,00</div>
+            </div>
+            <div class="mini-table">
+              <div class="mini-tr mini-th"><span>Serviço</span><span>Qtd.</span><span>Total</span></div>
+              <div class="mini-tr"><span>Alvenaria de bloco cerâmico</span><span>42 m²</span><span>R$ 6.300,00</span></div>
+              <div class="mini-tr"><span>Pintura acrílica interna</span><span>180 m²</span><span>R$ 5.400,00</span></div>
+              <div class="mini-tr"><span>Revestimento cerâmico</span><span>35 m²</span><span>R$ 4.200,00</span></div>
+              <div class="mini-tr"><span>Instalação elétrica</span><span>12 un</span><span>R$ 2.550,00</span></div>
+            </div>
+            <div class="mini-footer"><span>Proposta válida por 30 dias</span><span>Página 1 de 1</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="beneficios">
+      <div class="container">
+        <div class="section-head">
+          <h2>Feito para quem trabalha com obra</h2>
+          <p>Três vantagens simples. Nenhuma burocracia.</p>
+        </div>
+        <div class="benefits">
+          <article class="benefit">
+            <span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span>
+            <h3>Simples e rápido</h3>
+            <p>Crie orçamentos sem complicação. Preencha os dados, adicione os serviços e pronto.</p>
+          </article>
+          <article class="benefit">
+            <span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M6 21V7l6-4 6 4v14"/><path d="M10 13h4"/></svg></span>
+            <h3>Sua marca</h3>
+            <p>Personalize os documentos com os dados e o logotipo da sua empresa.</p>
+          </article>
+          <article class="benefit">
+            <span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M9 15h6"/><path d="M9 11h2"/></svg></span>
+            <h3>PDF profissional</h3>
+            <p>Gere documentos prontos para compartilhar pelo WhatsApp ou e-mail.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="demonstracao">
+      <div class="container">
+        <div class="section-head">
+          <h2>Um documento com cara de proposta comercial</h2>
+          <p>É assim que o orçamento chega ao seu cliente: claro, organizado e com a sua identidade.</p>
+        </div>
+
+        <div class="demo-wrap">
+          <div class="demo-sheet">
+            <div class="demo-topline"></div>
+            <div class="demo-head">
+              <div class="demo-logo">CA</div>
+              <div class="demo-company">
+                <strong>Construtora Almeida</strong>
+                <span>CNPJ 12.345.678/0001-90</span>
+                <span>(11) 98765-4321 · contato@almeida.com.br</span>
+                <span>Rua das Palmeiras, 120 · São Paulo - SP</span>
+              </div>
+              <div class="demo-id">
+                <span>ORÇAMENTO</span>
+                <strong>2026-0001</strong>
+              </div>
+            </div>
+
+            <div class="demo-titlebar">
+              <div>
+                <h3>ORÇAMENTO DE SERVIÇOS</h3>
+                <p>Reforma completa de apartamento</p>
+              </div>
+              <div class="demo-dates">
+                <span>Emissão: 09/12/2026</span>
+                <span>Validade: 08/01/2027</span>
+              </div>
+            </div>
+
+            <div class="demo-client">
+              <span class="demo-label">DADOS DO CLIENTE</span>
+              <strong>Mariana Souza</strong>
+              <p>CPF 123.456.789-00 · (11) 91234-5678</p>
+              <p>Local da execução: Rua Harmonia, 340 — Vila Madalena, São Paulo - SP</p>
+            </div>
+
+            <div class="demo-table">
+              <div class="demo-tr demo-th"><span>Item</span><span>Descrição</span><span>Qtd.</span><span>Un.</span><span>Valor unit.</span><span>Valor total</span></div>
+              <div class="demo-tr"><span>1</span><span>Demolição e remoção de revestimentos antigos</span><span>65</span><span>m²</span><span>R$ 35,00</span><span>R$ 2.275,00</span></div>
+              <div class="demo-tr"><span>2</span><span>Alvenaria de bloco cerâmico com argamassa</span><span>42</span><span>m²</span><span>R$ 150,00</span><span>R$ 6.300,00</span></div>
+              <div class="demo-tr"><span>3</span><span>Pintura acrílica interna, duas demãos</span><span>180</span><span>m²</span><span>R$ 30,00</span><span>R$ 5.400,00</span></div>
+              <div class="demo-tr"><span>4</span><span>Instalação elétrica e troca de tomadas</span><span>12</span><span>un</span><span>R$ 212,50</span><span>R$ 2.550,00</span></div>
+            </div>
+
+            <div class="demo-finance">
+              <div class="demo-finance-rows">
+                <div><span>Subtotal</span><strong>R$ 16.525,00</strong></div>
+                <div><span>Desconto (5%)</span><strong>− R$ 826,25</strong></div>
+                <div><span>Acréscimos</span><strong>R$ 200,00</strong></div>
+              </div>
+              <div class="demo-total"><span>VALOR TOTAL</span><strong>R$ 15.898,75</strong></div>
+            </div>
+
+            <div class="demo-footer">
+              <span>Construtora Almeida · (11) 98765-4321 · contato@almeida.com.br</span>
+              <span>Página 1 de 1</span>
+            </div>
+          </div>
+          <p class="demo-note">Prévia ilustrativa do PDF gerado pela plataforma.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <h2>Como funciona</h2>
+          <p>Cinco etapas. Sem treinamento.</p>
+        </div>
+        <ol class="steps-list">
+          <li><span>1</span><div><h3>Dados da empresa</h3><p>Preencha uma vez. Os dados ficam salvos no navegador.</p></div></li>
+          <li><span>2</span><div><h3>Dados do cliente</h3><p>Informe quem recebe a proposta e o local da obra.</p></div></li>
+          <li><span>3</span><div><h3>Informações do orçamento</h3><p>Número automático, data, validade e condições.</p></div></li>
+          <li><span>4</span><div><h3>Serviços e valores</h3><p>Adicione os serviços. O total é calculado na hora.</p></div></li>
+          <li><span>5</span><div><h3>Revisão e PDF</h3><p>Confira a prévia e baixe o arquivo pronto para enviar.</p></div></li>
+        </ol>
+        <div class="center-cta">
+          <button class="btn btn-primary btn-lg" data-open-app>Criar meu orçamento</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div>
+          <h2>Pare de montar orçamentos no papel.</h2>
+          <p>Comece agora. Não precisa de conta.</p>
+        </div>
+        <button class="btn btn-light btn-lg" data-open-app>Criar orçamento</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/brand/facora-logo-compacto.svg" alt="FACORA" width="206" height="48">
+        <p class="footer-tagline">Orçar nunca foi tão simples.</p>
+        <p>Plataforma de orçamentos para empresas e profissionais da construção civil.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#beneficios">Vantagens</a>
+        <a href="#demonstracao">Demonstração</a>
+        <a href="#como-funciona">Como funciona</a>
+      </div>
+      <div class="footer-legal">
+        <p>Seus dados ficam no seu navegador. Não armazenamos orçamentos em servidores.</p>
+        <p>&copy; <span id="anoAtual">2026</span> FACORA. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================== FERRAMENTA ===================== -->
+<section id="app" class="app" aria-label="Criador de orçamentos" hidden>
+  <header class="app-header">
+    <div class="container app-header-inner">
+      <button class="brand brand-btn" id="btnVoltarSite" aria-label="FACORA, voltar ao site">
+        <img class="brand-logo" src="assets/brand/facora-logo-compacto.svg" alt="FACORA" width="206" height="48">
+      </button>
+      <div class="app-header-actions">
+        <span class="save-hint" id="saveHint">Dados da empresa salvos</span>
+        <button class="btn btn-ghost btn-sm" id="btnNovoOrcamento">Novo orçamento</button>
+        <button class="btn btn-ghost btn-sm" id="btnDescartarRascunho" title="Apaga o rascunho local deste navegador">Descartar rascunho</button>
+        <button class="btn btn-ghost btn-sm" id="btnSair">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container app-shell">
+    <div class="app-top">
+      <div>
+        <h1>Novo orçamento</h1>
+        <p class="app-sub">Preencha as etapas e gere o PDF ao final. O rascunho fica neste navegador por até 30 dias; em dispositivos compartilhados, descarte-o ao terminar.</p>
+      </div>
+      <div class="app-top-number">
+        <span>Número</span>
+        <strong id="numeroBadge">—</strong>
+      </div>
+    </div>
+
+    <ol class="stepper" id="stepper">
+      <li data-step="1" class="active"><button type="button"><span>1</span><em>Empresa</em></button></li>
+      <li data-step="2"><button type="button"><span>2</span><em>Cliente</em></button></li>
+      <li data-step="3"><button type="button"><span>3</span><em>Orçamento</em></button></li>
+      <li data-step="4"><button type="button"><span>4</span><em>Serviços</em></button></li>
+      <li data-step="5"><button type="button"><span>5</span><em>Revisão e PDF</em></button></li>
+    </ol>
+
+    <div class="app-layout">
+      <form id="wizard" novalidate>
+
+        <!-- ETAPA 1 -->
+        <section class="step" data-step="1">
+          <div class="card">
+            <div class="card-head">
+              <h2>Dados da empresa</h2>
+              <p>Estes dados aparecem no cabeçalho e no rodapé do PDF. Ficam salvos no seu navegador.</p>
+            </div>
+            <div class="grid">
+              <div class="field col-6">
+                <label for="empNome">Nome da empresa <span class="req">*</span></label>
+                <input id="empNome" type="text" autocomplete="organization" placeholder="Construtora Almeida Ltda">
+                <small class="error" data-error-for="empNome"></small>
+              </div>
+              <div class="field col-6">
+                <label for="empFantasia">Nome fantasia</label>
+                <input id="empFantasia" type="text" placeholder="Construtora Almeida">
+              </div>
+              <div class="field col-4">
+                <label for="empDoc">CNPJ ou CPF</label>
+                <input id="empDoc" type="text" inputmode="numeric" placeholder="12.345.678/0001-90">
+              </div>
+              <div class="field col-4">
+                <label for="empTelefone">Telefone/WhatsApp <span class="req">*</span></label>
+                <input id="empTelefone" type="tel" placeholder="(11) 98765-4321">
+                <small class="error" data-error-for="empTelefone"></small>
+              </div>
+              <div class="field col-4">
+                <label for="empEmail">E-mail</label>
+                <input id="empEmail" type="email" placeholder="contato@empresa.com.br">
+                <small class="error" data-error-for="empEmail"></small>
+              </div>
+              <div class="field col-8">
+                <label for="empEndereco">Endereço</label>
+                <input id="empEndereco" type="text" placeholder="Rua das Palmeiras, 120 — Centro">
+              </div>
+              <div class="field col-4">
+                <label for="empCidade">Cidade e estado</label>
+                <input id="empCidade" type="text" placeholder="São Paulo - SP">
+              </div>
+              <div class="field col-12">
+                <label for="logoInput">Logotipo da empresa</label>
+                <div class="logo-upload">
+                  <div class="logo-preview" id="logoPreview"><span>Sem logotipo</span></div>
+                  <div class="logo-actions">
+                    <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+                    <button type="button" class="btn btn-soft" id="btnLogo">Escolher imagem</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btnRemoverLogo" hidden>Remover</button>
+                    <p class="hint">PNG, JPG ou SVG. Use preferencialmente imagem com fundo transparente.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ETAPA 2 -->
+        <section class="step" data-step="2" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2>Dados do cliente</h2>
+              <p>Informe quem recebe a proposta. Só o nome é obrigatório.</p>
+            </div>
+            <div class="grid">
+              <div class="field col-6">
+                <label for="cliNome">Nome do cliente ou empresa <span class="req">*</span></label>
+                <input id="cliNome" type="text" placeholder="Mariana Souza">
+                <small class="error" data-error-for="cliNome"></small>
+              </div>
+              <div class="field col-6">
+                <label for="cliDoc">CPF/CNPJ (opcional)</label>
+                <input id="cliDoc" type="text" inputmode="numeric" placeholder="123.456.789-00">
+              </div>
+              <div class="field col-6">
+                <label for="cliTelefone">Telefone</label>
+                <input id="cliTelefone" type="tel" placeholder="(11) 91234-5678">
+              </div>
+              <div class="field col-6">
+                <label for="cliEmail">E-mail</label>
+                <input id="cliEmail" type="email" placeholder="cliente@email.com">
+                <small class="error" data-error-for="cliEmail"></small>
+              </div>
+              <div class="field col-12">
+                <label for="cliEndereco">Endereço da obra ou local de execução</label>
+                <input id="cliEndereco" type="text" placeholder="Rua Harmonia, 340 — Vila Madalena, São Paulo - SP">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ETAPA 3 -->
+        <section class="step" data-step="3" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2>Informações do orçamento</h2>
+              <p>O número é gerado automaticamente. Ajuste as datas se precisar.</p>
+            </div>
+            <div class="grid">
+              <div class="field col-4">
+                <label for="orcNumero">Número do orçamento</label>
+                <input id="orcNumero" type="text" readonly class="readonly">
+              </div>
+              <div class="field col-4">
+                <label for="orcEmissao">Data de emissão <span class="req">*</span></label>
+                <input id="orcEmissao" type="date">
+                <small class="error" data-error-for="orcEmissao"></small>
+              </div>
+              <div class="field col-4">
+                <label for="orcValidade">Validade da proposta <span class="req">*</span></label>
+                <input id="orcValidade" type="date">
+                <small class="error" data-error-for="orcValidade"></small>
+              </div>
+              <div class="field col-12">
+                <label for="orcTitulo">Título ou descrição geral <span class="req">*</span></label>
+                <input id="orcTitulo" type="text" placeholder="Reforma completa de apartamento">
+                <small class="error" data-error-for="orcTitulo"></small>
+              </div>
+              <div class="field col-6">
+                <label for="orcPrazoQtd">Prazo estimado de execução (opcional)</label>
+                <div class="input-group prazo-group">
+                  <input id="orcPrazoQtd" type="number" min="0" step="1" inputmode="numeric" placeholder="45" aria-describedby="prazoHint">
+                  <select id="orcPrazoUnidade" aria-label="Unidade de tempo do prazo">
+                    <option value="dias_corridos">Dias corridos</option>
+                    <option value="dias_uteis">Dias úteis</option>
+                    <option value="meses">Meses</option>
+                    <option value="anos">Anos</option>
+                    <option value="indefinido">Indefinido</option>
+                  </select>
+                </div>
+                <small class="hint" id="prazoHint">Ex.: 45 dias corridos.</small>
+              </div>
+              <div class="field col-6">
+                <label for="orcPagamento">Condições de pagamento</label>
+                <input id="orcPagamento" type="text" placeholder="50% na aprovação e 50% na entrega">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ETAPA 4 -->
+        <section class="step" data-step="4" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2>Serviços e valores</h2>
+              <p>Descreva livremente os serviços. Valores monetários usam o padrão brasileiro: 1234,56 ou 1.234,56. O valor total de cada item é calculado automaticamente.</p>
+            </div>
+
+            <div id="itensList" class="itens"></div>
+
+            <button type="button" class="btn btn-soft add-item" id="btnAddItem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              Adicionar serviço
+            </button>
+
+            <div class="grid extras">
+              <div class="field col-6">
+                <label for="descTipo">Desconto</label>
+                <div class="input-group">
+                  <select id="descTipo">
+                    <option value="percent">Percentual (%)</option>
+                    <option value="valor">Valor fixo (R$)</option>
+                  </select>
+                  <input id="descValor" type="text" inputmode="decimal" placeholder="0,00" value="0">
+                </div>
+              </div>
+              <div class="field col-6">
+                <label for="acrescimo">Acréscimos (R$)</label>
+                <input id="acrescimo" type="text" inputmode="decimal" placeholder="0,00" value="0,00">
+              </div>
+              <div class="field col-12">
+                <label for="observacoes">Observações gerais</label>
+                <textarea id="observacoes" rows="4" placeholder="Materiais inclusos, ressalvas, condições de acesso à obra..."></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ETAPA 5 -->
+        <section class="step" data-step="5" hidden>
+          <div class="card review-card">
+            <div class="card-head">
+              <h2>Revisão e geração do PDF</h2>
+              <p>Confira a prévia. Se precisar mudar algo, volte às etapas anteriores.</p>
+            </div>
+
+            <div class="review-settings">
+              <div class="setting-block">
+                <h3>Tamanho do logotipo</h3>
+                <p class="setting-hint">Altera somente o logotipo dentro do documento gerado.</p>
+                <div class="opt-cards opt-cards-2">
+                  <label class="opt-card selected">
+                    <input type="radio" name="logoSize" value="padrao" checked>
+                    <span class="opt-text"><strong>Padrão</strong><em>Tamanho atual do logotipo no PDF.</em></span>
+                  </label>
+                  <label class="opt-card">
+                    <input type="radio" name="logoSize" value="grande">
+                    <span class="opt-text"><strong>Grande</strong><em>Logotipo cerca de 35% maior.</em></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="setting-block">
+                <h3>Identidade visual do orçamento</h3>
+                <p class="setting-hint">Escolha a combinação de cores do PDF.</p>
+                <div class="opt-cards opt-cards-3">
+                  <label class="opt-card selected">
+                    <input type="radio" name="tema" value="institucional" checked>
+                    <span class="opt-text"><strong>Institucional</strong><em>Azul-marinho e verde.</em></span>
+                    <span class="swatches" aria-hidden="true"><i style="background:#102A43"></i><i style="background:#1B4965"></i><i style="background:#238B65"></i><i style="background:#EAF2F5"></i></span>
+                  </label>
+                  <label class="opt-card">
+                    <input type="radio" name="tema" value="executivo">
+                    <span class="opt-text"><strong>Executivo</strong><em>Grafite e dourado.</em></span>
+                    <span class="swatches" aria-hidden="true"><i style="background:#252B33"></i><i style="background:#414B56"></i><i style="background:#C58A45"></i><i style="background:#F2EEE8"></i></span>
+                  </label>
+                  <label class="opt-card">
+                    <input type="radio" name="tema" value="moderno">
+                    <span class="opt-text"><strong>Moderno</strong><em>Azul profundo e verde-água.</em></span>
+                    <span class="swatches" aria-hidden="true"><i style="background:#183B56"></i><i style="background:#2878A5"></i><i style="background:#43A6A0"></i><i style="background:#EDF4F7"></i></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-actions">
+              <button type="button" class="btn btn-soft" id="btnEditar">Voltar e editar</button>
+              <button type="button" class="btn btn-primary" id="btnGerarPdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                Gerar orçamento em PDF
+              </button>
+              <button type="button" class="btn btn-green" id="btnWhats">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-4.2-2.6 9.7 9.7 0 0 1-2-3c-.2-.5-.3-1.2 0-1.7.2-.3.9-1.1 1.2-1.2.2-.1.6-.1.8.1l.9 1.6c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.4.7 1.6 2.1 2.9 2.6.3.1.5.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .2 0 .6-.1.9Z"/></svg>
+                Enviar no WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <div class="sheet-wrap">
+            <div class="sheet" id="previewSheet"><!-- prévia renderizada --></div>
+          </div>
+        </section>
+      </form>
+
+      <aside class="summary-card" id="summaryCard" hidden>
+        <h3>Resumo</h3>
+        <dl class="summary-list">
+          <div><dt>Itens</dt><dd id="sumItens">0</dd></div>
+          <div><dt>Subtotal</dt><dd id="sumSubtotal">R$ 0,00</dd></div>
+          <div><dt>Desconto</dt><dd id="sumDesconto">R$ 0,00</dd></div>
+          <div><dt>Acréscimos</dt><dd id="sumAcrescimo">R$ 0,00</dd></div>
+        </dl>
+        <div class="summary-total">
+          <span>Valor total</span>
+          <strong id="sumTotal">R$ 0,00</strong>
+        </div>
+        <p class="summary-note" id="sumPrazo"></p>
+      </aside>
+    </div>
+
+    <div class="app-footer">
+      <button type="button" class="btn btn-ghost" id="btnAnterior">Voltar</button>
+      <div class="app-footer-right">
+        <span class="step-info" id="stepInfo">Etapa 1 de 5</span>
+        <button type="button" class="btn btn-primary" id="btnProximo">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="whatsModal" hidden>
+    <div class="modal-backdrop" data-fechar-whats></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="whatsTitulo">
+      <div class="modal-head">
+        <h2 id="whatsTitulo">Preparar envio pelo WhatsApp</h2>
+        <button type="button" class="modal-close" data-fechar-whats aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="modal-sub">Escolha um modelo, ajuste o texto e confira a prévia. Depois compartilhe a mensagem com o PDF do orçamento.</p>
+
+      <div class="msg-models" role="group" aria-label="Modelos de mensagem">
+        <button type="button" class="msg-model" data-modelo="profissional">Profissional</button>
+        <button type="button" class="msg-model" data-modelo="simples">Simples e direta</button>
+        <button type="button" class="msg-model" data-modelo="comercial">Comercial</button>
+        <button type="button" class="msg-model" data-modelo="formal">Formal</button>
+        <button type="button" class="msg-model" data-modelo="personalizada">Personalizada</button>
+      </div>
+
+      <div class="field">
+        <label for="whatsTexto">Mensagem</label>
+        <textarea id="whatsTexto" rows="5" placeholder="Escreva sua mensagem..."></textarea>
+        <small class="hint">Edite livremente o texto antes de compartilhar.</small>
+      </div>
+
+      <div class="msg-preview">
+        <span>Prévia da mensagem</span>
+        <p id="whatsPreview" class="whats-bubble"></p>
+      </div>
+
+      <p class="modal-note" id="whatsNote" hidden></p>
+      <a class="btn btn-green" id="abrirWhatsManual" target="_blank" rel="noopener noreferrer" hidden>Abrir WhatsApp</a>
+      <a class="btn btn-soft" id="baixarPdfManual" hidden>Baixar PDF</a>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-soft" id="btnCopiarMsg">Copiar mensagem</button>
+        <button type="button" class="btn btn-soft" data-fechar-whats>Cancelar</button>
+        <button type="button" class="btn btn-green" id="btnCompartilhar">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-4.2-2.6 9.7 9.7 0 0 1-2-3c-.2-.5-.3-1.2 0-1.7.2-.3.9-1.1 1.2-1.2.2-.1.6-.1.8.1l.9 1.6c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.4.7 1.6 2.1 2.9 2.6.3.1.5.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .2 0 .6-.1.9Z"/></svg>
+          Compartilhar PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</section>
+
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf.plugin.autotable.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
