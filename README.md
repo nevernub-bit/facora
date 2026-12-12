@@ -18,7 +18,7 @@ Não há cadastro de usuário, servidor ou banco de dados. Os dados da empresa, 
 | HTML | HTML5 semântico, um único arquivo (`index.html`) |
 | CSS | CSS3 puro, com variáveis CSS e media queries (`css/styles.css`) |
 | JavaScript | JavaScript ES5/ES6 no navegador, sem framework e sem transpilação (`js/app.js`) |
-| PDF | jsPDF 2.5.1 + jsPDF-AutoTable 3.8.2 (arquivos locais em `vendor/`) |
+| PDF | jsPDF 4.2.1 + jsPDF-AutoTable 5.0.9 (arquivos locais em `vendor/`) |
 | Fontes | Inter, carregada do Google Fonts |
 | Identidade visual | SVG (logotipo e ícone) e PNG (versões raster) em `assets/brand/` |
 | Compartilhamento | Web Share API (nível 2, com arquivos) e link `wa.me` como alternativa |
@@ -62,8 +62,8 @@ FACORA/
 │       ├── icon-512.png                     Ícone da aplicação 512×512
 │       └── icon-maskable.svg                Ícone com área de segurança (maskable)
 └── vendor/
-    ├── jspdf.umd.min.js                     jsPDF 2.5.1 (licença MIT)
-    └── jspdf.plugin.autotable.min.js        jsPDF-AutoTable 3.8.2 (licença MIT)
+    ├── jspdf.umd.min.js                     jsPDF 4.2.1 (licença MIT)
+    └── jspdf.plugin.autotable.min.js        jsPDF-AutoTable 5.0.9 (licença MIT)
 ```
 
 ---
@@ -74,8 +74,8 @@ Não há `package.json`, `node_modules` ou instalação de pacotes. As duas bibl
 
 | Biblioteca | Versão | Função | Origem |
 |---|---|---|---|
-| jsPDF | 2.5.1 | Cria o documento PDF | https://github.com/parallax/jsPDF |
-| jsPDF-AutoTable | 3.8.2 | Monta a tabela de serviços no PDF | https://github.com/simonbengtsson/jsPDF-AutoTable |
+| jsPDF | 4.2.1 | Cria o documento PDF | https://github.com/parallax/jsPDF |
+| jsPDF-AutoTable | 5.0.9 | Monta a tabela de serviços no PDF | https://github.com/simonbengtsson/jsPDF-AutoTable |
 
 Dependência externa em tempo de execução: **Google Fonts** (família Inter). Sem internet, o navegador usa `system-ui`, `Segoe UI`, Roboto ou Arial como reserva.
 
@@ -164,7 +164,7 @@ Configurações que existem no código:
 
 ## 9. Geração do PDF
 
-- Biblioteca: **jsPDF 2.5.1** com **jsPDF-AutoTable 3.8.2**, ambas locais em `vendor/`.
+- Biblioteca: **jsPDF 4.2.1** com **jsPDF-AutoTable 5.0.9**, ambas locais em `vendor/`.
 - Formato: A4 retrato (595,3 × 841,9 pt).
 - Conteúdo: cabeçalho com o logotipo **da empresa cadastrada pelo usuário**, dados da empresa, número e datas, dados do cliente, tabela de serviços, subtotal, desconto, acréscimos, total, condições, assinaturas e rodapé.
 - O logotipo da FACORA **não** aparece no PDF. O documento pertence à empresa que emite o orçamento.

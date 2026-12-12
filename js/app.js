@@ -443,7 +443,7 @@
     ];
     if (state.empresa.nome.length > 160) checks[0][1] = false;
     if (state.cliente.nome.length > 160) checks[3][1] = false;
-    if (state.orcamento.titulo.length > 240) checks[7][1] = false;
+    if (state.orcamento.titulo.length > 240) { checks[7][1] = false; checks[7][2] = 'O título do orçamento deve ter no máximo 240 caracteres.'; }
     if (state.empresa.email.length > 254) checks[2][1] = false;
     if (state.cliente.email.length > 254) checks[4][1] = false;
     const limites = [
@@ -488,11 +488,22 @@
     if (acrescimo === null || !Number.isFinite(calculoAtual.total) || calculoAtual.total > MAX_ORCAMENTO || !Number.isSafeInteger(Math.round(calculoAtual.total * 100))) acrescimoEl.classList.add('invalid');
     const valido = checks.every((c) => c[1]) && !itemInvalido && !descontoEl.classList.contains('invalid') && !acrescimoEl.classList.contains('invalid');
     if (!valido) {
+      const alvo = etapaDoPrimeiroInvalido();
+      if (alvo && alvo !== step) renderStep(alvo);
       const first = $('#wizard .step:not([hidden]) .invalid') || $('#wizard .invalid');
-      if (first) { const section = first.closest('.step'); if (section) renderStep(Number(section.dataset.step)); first.focus(); }
+      if (first) first.focus();
       toast('Revise os campos destacados antes de continuar.', true);
     }
     return valido;
+  }
+
+  /* Etapa da primeira mensagem de erro exibida, na ordem do formulário. */
+  function etapaDoPrimeiroInvalido() {
+    const secoes = $$('#wizard .step');
+    for (let i = 0; i < secoes.length; i++) {
+      if (secoes[i].querySelector('.invalid')) return Number(secoes[i].dataset.step);
+    }
+    return 0;
   }
 
   function validarEtapa(n) {
@@ -514,6 +525,7 @@
         marcar('orcValidade', 'A validade deve ser depois da emissão.'); ok = false;
       }
       if (!state.orcamento.titulo.trim()) { marcar('orcTitulo', 'Informe um título para o orçamento.'); ok = false; }
+      else if (state.orcamento.titulo.length > 240) { marcar('orcTitulo', 'O título do orçamento deve ter no máximo 240 caracteres.'); ok = false; }
       if (state.orcamento.prazoUnidade !== 'indefinido' && state.orcamento.prazoQtd !== '' &&
         (!Number.isInteger(Number(state.orcamento.prazoQtd)) || Number(state.orcamento.prazoQtd) <= 0)) { marcar('orcPrazoQtd', 'Informe um prazo inteiro maior que zero.'); ok = false; }
     }
@@ -522,11 +534,17 @@
 
   function validarAte(n) {
     limparErros();
-    let ok = true;
     for (let s = 1; s < n; s++) {
-      if (!validarEtapa(s)) { ok = false; renderStep(s); break; }
+      if (!validarEtapa(s)) {
+        // Mantém a etapa do primeiro campo inválido, mesmo quando o erro vem de outra etapa.
+        const alvo = etapaDoPrimeiroInvalido() || s;
+        if (alvo !== step) renderStep(alvo);
+        const first = $('#wizard .step:not([hidden]) .invalid') || $('#wizard .invalid');
+        if (first) first.focus();
+        return false;
+      }
     }
-    return ok;
+    return true;
   }
 
   /* ---------- logo ---------- */
@@ -555,14 +573,62 @@
     });
   }
 
+  /* Propriedades gráficas que podem vir de estilos internos do SVG. */
+  const SVG_ATRIBUTOS = [
+    'fill', 'fill-opacity', 'fill-rule', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-linecap',
+    'stroke-linejoin', 'stroke-miterlimit', 'stroke-dasharray', 'stroke-dashoffset', 'opacity', 'color',
+    'stop-color', 'stop-opacity', 'font-family', 'font-size', 'font-weight'
+  ];
+
+  function valorSVGSeguro(valor) {
+    return !/url\s*\(|expression|javascript:|@import|behavior:|\\/i.test(valor);
+  }
+
+  function aplicarEstiloSVG(el, declaracoes) {
+    String(declaracoes || '').split(';').forEach((par) => {
+      const i = par.indexOf(':');
+      if (i < 0) return;
+      const prop = par.slice(0, i).trim().toLowerCase();
+      const valor = par.slice(i + 1).trim();
+      if (!valor || SVG_ATRIBUTOS.indexOf(prop) < 0 || !valorSVGSeguro(valor)) return;
+      if (!el.hasAttribute(prop)) el.setAttribute(prop, valor);
+    });
+  }
+
+  /* Converte folhas de estilo internas e atributos style em atributos gráficos permitidos. */
+  function aplicarFolhasSVG(root, css) {
+    String(css || '')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/@[\w-]+[^;{]*(?:;|\{[^}]*\})/g, '')
+      .replace(/([^{}]+)\{([^{}]*)\}/g, (bloco, seletor, declaracoes) => {
+      const sel = String(seletor).trim();
+      if (!sel || /[@:{]/.test(sel) || !valorSVGSeguro(declaracoes)) return '';
+      try {
+        if (root.matches(sel)) aplicarEstiloSVG(root, declaracoes);
+        root.querySelectorAll(sel).forEach((el) => aplicarEstiloSVG(el, declaracoes));
+      } catch (e) { /* seletor não suportado: ignora a regra */ }
+      return '';
+    });
+  }
+
   function limparSVG(xml) {
     const parsed = new DOMParser().parseFromString(xml, 'image/svg+xml');
     const root = parsed.documentElement;
     if (root.nodeName.toLowerCase() !== 'svg' || parsed.querySelector('parsererror')) throw new Error('O SVG está malformado.');
-    parsed.querySelectorAll('script,foreignObject,iframe,object,embed,style,link').forEach((el) => el.remove());
-    [root, ...root.querySelectorAll('*')].forEach((el) => Array.from(el.attributes).forEach((attr) => {
-      if (/^on/i.test(attr.name) || /^(?:href|xlink:href|src|style)$/i.test(attr.name) || /url\s*\(|https?:|data:/i.test(attr.value)) el.removeAttribute(attr.name);
-    }));
+    const folhas = [];
+    parsed.querySelectorAll('style').forEach((el) => { folhas.push(el.textContent || ''); el.remove(); });
+    parsed.querySelectorAll('script,foreignObject,iframe,object,embed,link,meta').forEach((el) => el.remove());
+    folhas.forEach((css) => aplicarFolhasSVG(root, css));
+    [root, ...root.querySelectorAll('*')].forEach((el) => {
+      if (el.hasAttribute('style')) {
+        const estilo = el.getAttribute('style');
+        el.removeAttribute('style');
+        aplicarEstiloSVG(el, estilo);
+      }
+      Array.from(el.attributes).forEach((attr) => {
+        if (/^on/i.test(attr.name) || /^(?:href|xlink:href|src)$/i.test(attr.name) || /url\s*\(|https?:|data:/i.test(attr.value)) el.removeAttribute(attr.name);
+      });
+    });
     return new XMLSerializer().serializeToString(root);
   }
 
@@ -798,7 +864,7 @@
         '<div><span>CONTRATANTE</span><strong>' + (esc(cli.nome) || 'Nome do cliente') + '</strong></div>' +
         '<div><span>CONTRATADA</span><strong>' + esc(nomeEmpresa()) + '</strong></div>' +
       '</div>' +
-      '<div class="sh-foot"><span>' + esc(nomeEmpresa()) + (emp.telefone ? ' · ' + esc(emp.telefone) : '') + (emp.email ? ' · ' + esc(emp.email) : '') + '</span><span>Página 1 de 1</span></div>';
+      '<div class="sh-foot"><span>' + esc(nomeEmpresa()) + (emp.telefone ? ' · ' + esc(emp.telefone) : '') + (emp.email ? ' · ' + esc(emp.email) : '') + '</span><span>Prévia do documento</span></div>';
   }
 
   /* ============================================================
@@ -960,6 +1026,58 @@
     localLinhas.forEach((l) => { doc.text(l, M + 5, cy); cy += 4.2; });
     y += boxH + 9;
 
+    const novaPagina = () => {
+      doc.addPage();
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor.apply(doc, NAVY);
+      doc.text(empresaNome, M, 12);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor.apply(doc, MUTED);
+      doc.text('Orçamento nº ' + limparTexto(orc.numero), W - M, 12, { align: 'right' });
+      doc.setDrawColor.apply(doc, LINE);
+      doc.line(M, 15, W - M, 15);
+      y = 26;
+    };
+
+    const garantir = (h) => { if (y + h > H - 24) novaPagina(); };
+
+    /*
+     * Cada serviço começa sempre com número, quantidade e valores.
+     * Descrições maiores que uma página viram linhas de continuação identificadas,
+     * em vez de fragmentos soltos no início da página seguinte.
+     */
+    const LARGURA_DESCRICAO = CW - (11 + 15 + 13 + 25 + 27) - 4.4;
+    const LINHAS_POR_PAGINA = 55;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.4);
+    const body = [];
+    state.itens.forEach((it, i) => {
+      const descricao = limparTexto(it.descricao) || '-';
+      const linhas = doc.splitTextToSize(descricao, LARGURA_DESCRICAO).filter((l) => String(l).length);
+      const partes = [];
+      for (let p = 0; p < linhas.length; p += LINHAS_POR_PAGINA) {
+        partes.push(linhas.slice(p, p + LINHAS_POR_PAGINA).join('\n'));
+      }
+      if (!partes.length) partes.push('-');
+      partes.forEach((parte, idx) => {
+        const inicio = idx === 0;
+        body.push([
+          String(i + 1),
+          inicio ? parte : '(continuação) ' + parte,
+          inicio ? fmtQtd(it.qtd) : '',
+          inicio ? limparTexto(it.unidade) : '',
+          inicio ? brl(it.valor) : '',
+          inicio ? brl(parseNum(it.qtd) * parseNum(it.valor)) : ''
+        ]);
+      });
+    });
+
+    /* Se a primeira linha da tabela não cabe, começa a tabela na página seguinte. */
+    const alturaPrimeiraLinha = body.slice(0, 3).reduce((maior, linha) =>
+      Math.max(maior, String(linha[1]).split('\n').length * 3.45 + 6), 0);
+    garantir(alturaPrimeiraLinha + 18);
+
     /* --- tabela de serviços --- */
     doc.setTextColor.apply(doc, NAVY);
     doc.setFont('helvetica', 'bold');
@@ -970,21 +1088,13 @@
     doc.line(M, y + 2, W - M, y + 2);
     y += 5;
 
-    const body = state.itens.map((it, i) => [
-      String(i + 1),
-      limparTexto(it.descricao) || '-',
-      fmtQtd(it.qtd),
-      limparTexto(it.unidade),
-      brl(it.valor),
-      brl(parseNum(it.qtd) * parseNum(it.valor))
-    ]);
-
     doc.autoTable({
       startY: y,
       margin: { left: M, right: M, top: 24, bottom: 22 },
       head: [['Item', 'Descrição', 'Qtd.', 'Un.', 'Valor unit.', 'Valor total']],
       body: body.length ? body : [['-', 'Nenhum serviço informado.', '-', '-', '-', '-']],
       theme: 'plain',
+      rowPageBreak: 'avoid',
       styles: {
         font: 'helvetica', fontSize: 8.4, textColor: INK,
         cellPadding: { top: 2.4, right: 2.2, bottom: 2.4, left: 2.2 },
@@ -1020,22 +1130,6 @@
     });
 
     y = doc.lastAutoTable.finalY + 8;
-
-    const novaPagina = () => {
-      doc.addPage();
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8);
-      doc.setTextColor.apply(doc, NAVY);
-      doc.text(empresaNome, M, 12);
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor.apply(doc, MUTED);
-      doc.text('Orçamento nº ' + limparTexto(orc.numero), W - M, 12, { align: 'right' });
-      doc.setDrawColor.apply(doc, LINE);
-      doc.line(M, 15, W - M, 15);
-      y = 26;
-    };
-
-    const garantir = (h) => { if (y + h > H - 24) novaPagina(); };
 
     /* --- resumo financeiro --- */
     garantir(44);
@@ -1081,31 +1175,42 @@
     doc.line(M, y + 2, W - M, y + 2);
     y += 7;
 
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.4);
-    doc.setTextColor.apply(doc, INK);
     const condicoes = [];
     const prazo = textoPrazo();
     if (prazo) {
       condicoes.push([
-        prazo === 'A definir' ? 'Prazo de execução: ' : 'Prazo estimado de execução: ',
+        prazo === 'A definir' ? 'Prazo de execução:' : 'Prazo estimado de execução:',
         prazo
       ]);
     }
-    if (orc.pagamento) condicoes.push(['Condições de pagamento: ', limparTexto(orc.pagamento)]);
-    condicoes.push(['Validade da proposta: ', dataBR(orc.validade)]);
-    condicoes.forEach((pair) => {
-      const wLabel = doc.getTextWidth(pair[0]);
-      const texto = doc.splitTextToSize(pair[1], CW - wLabel - 8);
-      garantir(6);
-      doc.setTextColor.apply(doc, NAVY);
+    if (orc.pagamento) condicoes.push(['Condições de pagamento:', limparTexto(orc.pagamento)]);
+    condicoes.push(['Validade da proposta:', dataBR(orc.validade)]);
+
+    /* Duas colunas: rótulos em negrito à esquerda, valores na mesma coluna à direita. */
+    const FONTE_COND = 8.4;
+    const ENTRELINHA = 4.3;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(FONTE_COND);
+    const larguraRotulo = condicoes.reduce((maior, par) => Math.max(maior, doc.getTextWidth(par[0])), 0);
+    const colValor = M + larguraRotulo + 5;
+    const larguraValor = W - M - colValor;
+
+    condicoes.forEach((par) => {
+      const linhas = doc.splitTextToSize(par[1], larguraValor).filter((l) => String(l).length);
+      if (!linhas.length) linhas.push('');
+      /* rótulo e primeira linha do valor nunca ficam separados */
+      garantir(ENTRELINHA * 2);
       doc.setFont('helvetica', 'bold');
-      doc.text(pair[0], M, y);
+      doc.setFontSize(FONTE_COND);
+      doc.setTextColor.apply(doc, NAVY);
+      doc.text(par[0], M, y);
       doc.setFont('helvetica', 'normal');
       doc.setTextColor.apply(doc, INK);
-      if (texto.length) doc.text(texto[0], M + wLabel, y);
-      y += 4.3;
-      texto.slice(1).forEach((linha) => { garantir(5); doc.text(linha, M + 8, y); y += 4.3; });
+      linhas.forEach((linha, idx) => {
+        if (idx > 0) garantir(ENTRELINHA * 2);
+        doc.text(linha, colValor, y);
+        y += ENTRELINHA;
+      });
       y += 1.2;
     });
 
