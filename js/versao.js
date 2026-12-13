@@ -4,4 +4,4 @@
    apenas a linha abaixo e registre a mudança em CHANGELOG.md.
    Padrão: MAJOR.MINOR.PATCH (versionamento semântico).
    ============================================================ */
-window.FACORA_VERSAO = '1.1.0';
+window.FACORA_VERSAO = '1.1.1';

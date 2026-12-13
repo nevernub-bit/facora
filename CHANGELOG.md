@@ -8,7 +8,17 @@ Todas as versões publicadas da FACORA são registradas neste arquivo.
 
 ## Registro
 
-### FACORA 1.1.0 — 13/12/2026 (aguardando publicação)
+### FACORA 1.1.1 — 13/12/2026
+
+**Refinamento visual e acessibilidade**
+
+- Refinamento visual da página Quem Somos, com nova composição institucional.
+- Refinamento visual da Política de Privacidade, com resumo de transparência e índice de navegação.
+- Correção de contraste e dos estados visuais do botão principal.
+- Ajustes de responsividade do menu institucional.
+- Melhorias na navegação por âncoras e no índice da Política de Privacidade.
+
+### FACORA 1.1.0 — 13/12/2026
 
 **Novas funcionalidades**
 

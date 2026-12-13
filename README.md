@@ -10,7 +10,7 @@ O projeto tem duas áreas na mesma página:
 
 Não há cadastro de usuário, servidor ou banco de dados. Os dados da empresa, o contador e o rascunho do orçamento ficam no navegador.
 
-**Versão atual: FACORA v1.1.0.** O histórico completo está em [`CHANGELOG.md`](CHANGELOG.md).
+**Versão atual: FACORA v1.1.1.** O histórico completo está em [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -235,7 +235,7 @@ Chrome, Edge, Firefox e Safari em versões atuais, no computador e no celular. O
 
 ## 15. Versionamento e histórico
 
-**Versão atual: FACORA v1.1.0.**
+**Versão atual: FACORA v1.1.1.**
 
 ### Padrão
 
@@ -256,16 +256,16 @@ A versão não muda a cada alteração de arquivo. A numeração depende da natu
 A versão tem um único ponto de configuração: `js/versao.js`.
 
 ```js
-window.FACORA_VERSAO = '1.1.0';
+window.FACORA_VERSAO = '1.1.1';
 ```
 
-Esse arquivo é carregado antes de `js/app.js`. O rodapé do site mostra `FACORA v1.1.0` a partir desse valor; nenhum outro arquivo repete o número da versão.
+Esse arquivo é carregado antes de `js/app.js`. O rodapé do site mostra `FACORA v1.1.1` a partir desse valor; nenhum outro arquivo repete o número da versão.
 
 ### Páginas institucionais
 
 `quem-somos.html` e `politica-de-privacidade.html` são páginas estáticas. Elas usam o mesmo cabeçalho, rodapé e folha de estilo da página inicial. Cada uma carrega `js/versao.js` e um script curto na própria página, que preenche o ano, a versão do rodapé e o menu móvel. A ferramenta de orçamentos (`js/app.js`) continua carregada apenas em `index.html`.
 
-A data de “Última atualização” da Política de Privacidade é 12/12/2026 e deve ser revista em cada alteração do texto.
+A data de “Última atualização” da Política de Privacidade é 13/12/2026 e deve ser revista em cada alteração do texto.
 
 ### Histórico
 
