@@ -1589,6 +1589,11 @@
     const ano = $('#anoAtual');
     if (ano) ano.textContent = String(new Date().getFullYear());
 
+    const versao = $('#versaoFacora');
+    if (versao && typeof window.FACORA_VERSAO === 'string' && window.FACORA_VERSAO) {
+      versao.textContent = 'FACORA v' + window.FACORA_VERSAO;
+    }
+
     carregarEmpresa();
     normalizarLogoPersistido();
     const restaurado = carregarRascunho();

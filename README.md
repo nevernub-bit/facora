@@ -6,8 +6,11 @@ O projeto tem duas áreas na mesma página:
 
 - **Site institucional** (`#site`): apresentação, vantagens, demonstração do documento, como funciona e chamadas para ação.
 - **Ferramenta de orçamentos** (`#app`): formulário em cinco etapas, resumo de valores, prévia do documento e janela de envio pelo WhatsApp.
+- **Páginas institucionais**: `quem-somos.html` apresenta a origem do projeto e seu responsável; `politica-de-privacidade.html` descreve o tratamento das informações.
 
 Não há cadastro de usuário, servidor ou banco de dados. Os dados da empresa, o contador e o rascunho do orçamento ficam no navegador.
+
+**Versão atual: FACORA v1.1.0.** O histórico completo está em [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -32,11 +35,15 @@ Não existe framework de front-end, bundler, gerenciador de pacotes ou etapa de 
 ```
 FACORA/
 ├── index.html                  Página única: site institucional + ferramenta
+├── quem-somos.html             Página institucional: origem e responsável pelo projeto
+├── politica-de-privacidade.html  Página institucional: tratamento das informações
 ├── README.md                   Este documento
+├── CHANGELOG.md                Histórico de versões e regras de publicação
 ├── .env.example                Variáveis de ambiente (nenhuma obrigatória)
 ├── css/
 │   └── styles.css              Todos os estilos (site, ferramenta, PDF na tela, modal)
 ├── js/
+│   ├── versao.js               Versão da aplicação (fonte única)
 │   └── app.js                  Toda a lógica: etapas, cálculos, prévia, PDF e envio
 ├── assets/
 │   └── brand/
@@ -223,6 +230,57 @@ Não há back-end, banco de dados, autenticação, analytics ou pagamentos no c�
 ## 14. Navegadores suportados
 
 Chrome, Edge, Firefox e Safari em versões atuais, no computador e no celular. O compartilhamento nativo com arquivo funciona melhor em celulares com HTTPS; nos demais casos, a alternativa com cópia da mensagem e download do PDF é usada automaticamente.
+
+---
+
+## 15. Versionamento e histórico
+
+**Versão atual: FACORA v1.1.0.**
+
+### Padrão
+
+Versionamento semântico: `MAJOR.MINOR.PATCH`.
+
+| Parte | Significado |
+|---|---|
+| **MAJOR** | Alterações estruturais significativas, mudanças incompatíveis ou reformulação importante da plataforma. |
+| **MINOR** | Novas funcionalidades ou recursos relevantes, mantendo compatibilidade com o funcionamento existente. |
+| **PATCH** | Correções de erros, ajustes técnicos, melhorias de estabilidade e pequenos refinamentos. |
+
+Exemplos: 1.0.0 → 1.0.1 (correção de erros); 1.0.1 → 1.1.0 (nova funcionalidade); 1.1.0 → 2.0.0 (mudança estrutural significativa).
+
+A versão não muda a cada alteração de arquivo. A numeração depende da natureza da atualização.
+
+### Onde a versão fica
+
+A versão tem um único ponto de configuração: `js/versao.js`.
+
+```js
+window.FACORA_VERSAO = '1.1.0';
+```
+
+Esse arquivo é carregado antes de `js/app.js`. O rodapé do site mostra `FACORA v1.1.0` a partir desse valor; nenhum outro arquivo repete o número da versão.
+
+### Páginas institucionais
+
+`quem-somos.html` e `politica-de-privacidade.html` são páginas estáticas. Elas usam o mesmo cabeçalho, rodapé e folha de estilo da página inicial. Cada uma carrega `js/versao.js` e um script curto na própria página, que preenche o ano, a versão do rodapé e o menu móvel. A ferramenta de orçamentos (`js/app.js`) continua carregada apenas em `index.html`.
+
+A data de “Última atualização” da Política de Privacidade é 12/12/2026 e deve ser revista em cada alteração do texto.
+
+### Histórico
+
+O histórico completo fica em [`CHANGELOG.md`](CHANGELOG.md), com a versão mais recente no topo.
+
+### Como registrar futuras atualizações
+
+1. Defina o tipo da alteração: MAJOR, MINOR ou PATCH.
+2. Altere a versão em `js/versao.js` (único ponto).
+3. Adicione a entrada no `CHANGELOG.md`, com versão, data, classificação e resumo das alterações.
+4. Atualize a versão indicada neste README, se ela aparecer aqui.
+5. Faça o commit no GitHub com uma mensagem clara.
+6. Publique. O histórico anterior fica preservado e permite reversão.
+
+Toda publicação deve ter: número da versão, data, classificação, resumo das alterações, registro no `CHANGELOG.md`, commit correspondente e histórico preservado.
 
 ---
 

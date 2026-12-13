@@ -86,6 +86,7 @@ img { max-width: 100%; }
 .site-nav { display: flex; align-items: center; gap: 26px; }
 .site-nav a { font-size: .94rem; font-weight: 500; color: #3f4c5c; }
 .site-nav a:hover { color: var(--navy); }
+.site-nav a.btn-primary, .site-nav a.btn-primary:hover { color: #fff; }
 .nav-toggle { display: none; background: none; border: 0; color: var(--navy); cursor: pointer; padding: 6px; }
 .nav-toggle svg { width: 26px; height: 26px; }
 
@@ -242,13 +243,45 @@ img { max-width: 100%; }
 
 /* ---------- footer ---------- */
 .site-footer { background: #fff; border-top: 1px solid var(--line); padding: 42px 0 30px; }
-.footer-inner { display: grid; grid-template-columns: 1.2fr .8fr 1fr; gap: 32px; }
+.footer-inner { display: grid; grid-template-columns: 1.3fr .6fr .8fr 1fr; gap: 32px; }
 .footer-brand p { font-size: .86rem; color: var(--muted); margin-top: 10px; max-width: 30em; }
 .footer-links { display: flex; flex-direction: column; gap: 10px; }
 .footer-links a { font-size: .88rem; color: #445263; }
 .footer-links a:hover { color: var(--navy); }
 .footer-legal p { font-size: .8rem; color: #8494a6; }
 .footer-legal p + p { margin-top: 8px; }
+.footer-legal .footer-version { font-size: .72rem; color: #9aa8b7; letter-spacing: .02em; }
+
+/* ---------- páginas institucionais ---------- */
+.page-hero {
+  background:
+    radial-gradient(900px 380px at 85% -20%, #eaf1f8 0%, rgba(234, 241, 248, 0) 70%),
+    linear-gradient(#fbfcfe, #fff);
+  border-bottom: 1px solid var(--line);
+  padding: 54px 0 42px;
+}
+.page-hero h1 { font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 800; }
+.page-hero .page-lead { margin-top: 14px; font-size: 1.05rem; color: var(--muted); max-width: 46em; }
+.page-updated { margin-top: 12px; font-size: .84rem; color: var(--muted); }
+.page-body { padding: 48px 0 64px; }
+.page-content { max-width: 780px; }
+.page-content h2 { font-size: 1.24rem; margin-top: 38px; }
+.page-content h2:first-child { margin-top: 0; }
+.page-content h3 { font-size: 1rem; margin-top: 24px; }
+.page-content p { margin-top: 14px; color: #33414f; }
+.page-content ul { margin: 14px 0 0; padding-left: 22px; color: #33414f; }
+.page-content li { margin-top: 6px; }
+.page-content a { color: var(--green-600); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.page-content a:hover { color: var(--navy); }
+.page-content strong { color: var(--navy); }
+.founder-card {
+  background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green);
+  border-radius: var(--radius); padding: 24px 26px; margin-top: 38px; box-shadow: var(--shadow-sm);
+}
+.founder-card h2 { margin-top: 0; font-size: 1.15rem; }
+.founder-card .founder-role { margin-top: 8px; font-size: .9rem; color: var(--muted); }
+.founder-card .founder-contact { margin-top: 14px; font-size: .92rem; }
+.page-crosslink { margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); }
 
 /* ============================================================
    APLICATIVO
@@ -564,6 +597,12 @@ input:disabled { background: #f2f5f8; color: #9aa8b8; cursor: not-allowed; }
   .item-fields { grid-template-columns: 1fr 1fr; }
   .item-field.total-field { grid-column: span 2; }
   .item-total { min-height: 38px; flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+@media (max-width: 900px) {
+  .site-nav { gap: 14px; }
+  .site-nav a { font-size: .87rem; }
+  .site-nav .btn-sm { padding: 8px 12px; font-size: .84rem; }
 }
 
 @media (max-width: 760px) {
