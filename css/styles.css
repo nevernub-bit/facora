@@ -459,6 +459,32 @@ input:disabled { background: #f2f5f8; color: #9aa8b8; cursor: not-allowed; }
 .logo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .logo-actions .hint { flex-basis: 100%; }
 
+/* ---------- identificação do cliente ---------- */
+.client-mode { margin-bottom: 18px; }
+#clienteAnonimoAviso { margin-top: 14px; }
+
+/* ---------- identificação visual / biblioteca de símbolos ---------- */
+.logo-mode { margin-bottom: 14px; }
+.logo-library { border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 14px; background: #fbfcfe; }
+.logo-library .hint { margin-bottom: 12px; }
+.simbolo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.simbolo-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 12px 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  cursor: pointer; text-align: center; transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.simbolo-card:hover { border-color: #9fb3c8; }
+.simbolo-card[aria-pressed="true"] { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(16, 42, 67, .07); background: #fbfdff; }
+.simbolo-card[aria-pressed="true"]::after {
+  content: "\2713"; position: absolute; top: 7px; right: 7px;
+  width: 18px; height: 18px; border-radius: 50%; background: var(--navy); color: #fff;
+  font-size: 11px; line-height: 1; display: grid; place-items: center;
+}
+.simbolo-thumb { width: 54px; height: 54px; display: grid; place-items: center; }
+.simbolo-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.simbolo-nome { font-size: .78rem; font-weight: 600; color: var(--navy); }
+.simbolo-cat { font-size: .68rem; color: var(--muted); }
+
 /* ---------- itens ---------- */
 .itens { display: flex; flex-direction: column; gap: 14px; }
 .item {
@@ -566,6 +592,7 @@ input:disabled { background: #f2f5f8; color: #9aa8b8; cursor: not-allowed; }
   font-size: 13px; letter-spacing: .02em;
 }
 .sh-logo.large { width: 70px; height: 70px; font-size: 16px; }
+.sh-logo.symbol { background: transparent; }
 .sh-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .sh-company { display: flex; flex-direction: column; line-height: 1.45; min-width: 0; }
 .sh-company strong { font-size: 13.5px; color: var(--sh-primary); }
@@ -734,6 +761,7 @@ input:disabled { background: #f2f5f8; color: #9aa8b8; cursor: not-allowed; }
   .footer-inner { grid-template-columns: 1fr; }
   .app-header-actions .save-hint { display: none; }
   .logo-upload { flex-direction: column; align-items: flex-start; }
+  .simbolo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .item-fields { grid-template-columns: 1fr 1fr; }
   .grid .col-4, .grid .col-6, .grid .col-8 { grid-column: span 12; }
   .stepper { gap: 8px; justify-content: space-between; overflow: visible; }
@@ -750,6 +778,8 @@ input:disabled { background: #f2f5f8; color: #9aa8b8; cursor: not-allowed; }
   .app-footer-right { gap: 8px; }
   .review-actions .btn { flex: 1 1 100%; }
   .opt-cards-2, .opt-cards-3 { grid-template-columns: 1fr; }
+  .simbolo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .simbolo-thumb { width: 62px; height: 62px; }
   .sh-logo.large { width: 58px; height: 58px; }
 }
 @media (max-width: 560px) {

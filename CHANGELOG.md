@@ -8,6 +8,15 @@ Todas as versões publicadas da FACORA são registradas neste arquivo.
 
 ## Registro
 
+### FACORA 1.1.3 — 13/12/2026
+
+**Cliente, numeração e logotipos**
+
+- Cliente não identificado: a etapa do cliente passa a aceitar “Pessoa / Empresa” ou “Cliente não identificado”. A segunda opção oculta os campos, dispensa o preenchimento e imprime “CLIENTE NÃO IDENTIFICADO” no mesmo espaço do documento.
+- Número do orçamento editável: o campo aceita texto com dígitos, hífen e barra, preserva zeros à esquerda e valida o valor. A sequência automática acompanha números maiores e não retrocede.
+- Biblioteca de logotipos: 12 símbolos profissionais originais, além de “logotipo próprio” e “sem logotipo”. O símbolo usa o mesmo espaço do cabeçalho, nas três paletas e nos dois tamanhos.
+- Correção: a sequência automática é comparada com o maior valor entre o rascunho e o contador do navegador, sem retrocesso.
+
 ### FACORA 1.1.2 — 12/12/2026
 
 **Revisão editorial**

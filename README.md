@@ -10,7 +10,7 @@ O projeto tem duas áreas na mesma página:
 
 Não há cadastro de usuário, servidor ou banco de dados. Os dados da empresa, o contador e o rascunho do orçamento ficam no navegador.
 
-**Versão atual: FACORA v1.1.2.** O histórico completo está em [`CHANGELOG.md`](CHANGELOG.md).
+**Versão atual: FACORA v1.1.3.** O histórico completo está em [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -235,7 +235,7 @@ Chrome, Edge, Firefox e Safari em versões atuais, no computador e no celular. O
 
 ## 15. Versionamento e histórico
 
-**Versão atual: FACORA v1.1.2.**
+**Versão atual: FACORA v1.1.3.**
 
 ### Padrão
 
@@ -256,10 +256,10 @@ A versão não muda a cada alteração de arquivo. A numeração depende da natu
 A versão tem um único ponto de configuração: `js/versao.js`.
 
 ```js
-window.FACORA_VERSAO = '1.1.2';
+window.FACORA_VERSAO = '1.1.3';
 ```
 
-Esse arquivo é carregado antes de `js/app.js`. O rodapé do site mostra `FACORA v1.1.2` a partir desse valor; nenhum outro arquivo repete o número da versão.
+Esse arquivo é carregado antes de `js/app.js`. O rodapé do site mostra `FACORA v1.1.3` a partir desse valor; nenhum outro arquivo repete o número da versão.
 
 ### Páginas institucionais
 

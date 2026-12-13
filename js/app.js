@@ -31,12 +31,41 @@
     formal: 'Prezado(a), encaminho em anexo nossa proposta comercial para sua análise. Permaneço à disposição para eventuais esclarecimentos.'
   };
 
+  /* Biblioteca de símbolos. __P__ = cor primária do tema; __A__ = cor de destaque. */
+  const SIMBOLOS = [
+    { id: 'pedreiro', nome: 'Pedreiro', categoria: 'Alvenaria e construção',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120"><g fill="__P__"><rect x="16" y="26" width="40" height="22" rx="3"/><rect x="60" y="26" width="44" height="22" rx="3"/><rect x="16" y="52" width="26" height="22" rx="3"/><rect x="84" y="52" width="20" height="22" rx="3"/><rect x="16" y="78" width="40" height="22" rx="3"/><rect x="60" y="78" width="44" height="22" rx="3"/></g><rect x="46" y="52" width="34" height="22" rx="3" fill="__A__"/><path d="M16 100h88" stroke="__A__" stroke-width="7" stroke-linecap="round"/></svg>' },
+    { id: 'pintor', nome: 'Pintor', categoria: 'Pintura e acabamento',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120"><rect x="18" y="24" width="58" height="24" rx="8" fill="__P__"/><path d="M76 36h14v22" fill="none" stroke="__P__" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="82" y="58" width="16" height="24" rx="4" fill="__A__"/><path d="M44 54c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12Z" fill="__A__"/><path d="M14 92c14-12 26-12 40 0s24 12 38 2" fill="none" stroke="__A__" stroke-width="9" stroke-linecap="round"/></svg>' },
+    { id: 'eletricista', nome: 'Eletricista', categoria: 'Instalações elétricas',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120"><circle cx="58" cy="48" r="30" fill="__P__"/><rect x="46" y="74" width="24" height="10" rx="3" fill="__A__"/><rect x="50" y="88" width="16" height="8" rx="3" fill="__A__"/><path d="M64 26 46 52h13l-5 22 19-28H60Z" fill="__A__"/></svg>' },
+    { id: 'encanador', nome: 'Encanador', categoria: 'Instalações hidráulicas',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120"><rect x="34" y="34" width="26" height="60" rx="8" fill="__P__"/><path d="M60 50h18a18 18 0 0 1 18 18v16" fill="none" stroke="__P__" stroke-width="14" stroke-linecap="round"/><rect x="42" y="20" width="10" height="18" rx="4" fill="__A__"/><rect x="30" y="10" width="34" height="12" rx="6" fill="__A__"/><rect x="26" y="92" width="42" height="14" rx="5" fill="__A__"/></svg>' },
+    { id: 'arquiteto', nome: 'Arquiteto', categoria: 'Arquitetura e projetos',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120"><circle cx="60" cy="18" r="7" fill="__A__"/><path d="M60 24 32 82" fill="none" stroke="__P__" stroke-width="12" stroke-linecap="round"/><path d="M60 24 82 76" fill="none" stroke="__P__" stroke-width="12" stroke-linecap="round"/><path d="M82 76l6 12-12-4Z" fill="__A__"/><path d="M20 90q40 24 80 2" fill="none" stroke="__A__" stroke-width="8" stroke-linecap="round"/></svg>' },
+    { id: 'engenheiro', nome: 'Engenheiro', categoria: 'Engenharia e projetos',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120"><path d="M24 70a36 36 0 0 1 72 0Z" fill="__P__"/><rect x="16" y="68" width="88" height="14" rx="6" fill="__P__"/><rect x="54" y="34" width="12" height="34" rx="6" fill="__A__"/></svg>' },
+    { id: 'carpinteiro', nome: 'Carpinteiro', categoria: 'Carpintaria e estrutura',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120"><path d="M18 24h44v22H18Z" fill="__P__"/><path d="M60 24h14l14 13-13 9H60Z" fill="__P__"/><rect x="29" y="42" width="27" height="10" rx="4" fill="__A__"/><rect x="34" y="48" width="17" height="58" rx="7" fill="__A__"/></svg>' },
+    { id: 'telhadista', nome: 'Telhadista', categoria: 'Coberturas',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120"><path d="M60 12 108 84H12Z" fill="__P__"/><rect x="34" y="50" width="52" height="6" rx="3" fill="__A__"/><rect x="24" y="66" width="72" height="6" rx="3" fill="__A__"/><rect x="18" y="90" width="84" height="7" rx="3.5" fill="__A__"/><rect x="62" y="12" width="10" height="24" rx="2" fill="__A__"/></svg>' },
+    { id: 'azulejista', nome: 'Azulejista', categoria: 'Revestimentos',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120"><path d="M16 48h62v16H16Z" fill="__P__"/><g fill="__A__"><rect x="18" y="32" width="8" height="16"/><rect x="32" y="32" width="8" height="16"/><rect x="46" y="32" width="8" height="16"/><rect x="60" y="32" width="8" height="16"/><rect x="74" y="32" width="8" height="16"/></g><path d="M80 56 100 45" fill="none" stroke="__A__" stroke-width="13" stroke-linecap="round"/><rect x="18" y="84" width="28" height="22" rx="3" fill="__P__"/><rect x="52" y="84" width="28" height="22" rx="3" fill="__P__"/></svg>' },
+    { id: 'ar-condicionado', nome: 'Ar-condicionado', categoria: 'Climatização',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120"><rect x="12" y="16" width="96" height="36" rx="10" fill="__P__"/><rect x="22" y="38" width="76" height="7" rx="3.5" fill="__A__"/><g stroke="__A__" stroke-width="7" stroke-linecap="round"><path d="M42 78h36"/><path d="M51 62 69 94"/><path d="M69 62 51 94"/></g></svg>' },
+    { id: 'soldador', nome: 'Soldador', categoria: 'Metalurgia e solda',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120"><path d="M44 10h32l18 26v16c0 22-15 38-34 38S26 74 26 52V36Z" fill="__P__"/><rect x="38" y="38" width="44" height="20" rx="6" fill="__A__"/><rect x="48" y="68" width="24" height="7" rx="3.5" fill="__A__"/><circle cx="98" cy="24" r="4" fill="__A__"/><circle cx="106" cy="38" r="3" fill="__A__"/><circle cx="90" cy="12" r="2.5" fill="__A__"/></svg>' },
+    { id: 'servicos-gerais', nome: 'Serviços gerais', categoria: 'Serviços gerais',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 120 120"><path d="M42 48V32a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v16" fill="none" stroke="__P__" stroke-width="9"/><rect x="12" y="46" width="96" height="18" rx="6" fill="__A__"/><rect x="12" y="62" width="96" height="42" rx="7" fill="__P__"/><rect x="50" y="62" width="20" height="12" rx="4" fill="__A__"/></svg>' }
+  ];
+  const SIMBOLO_IDS = SIMBOLOS.map((s) => s.id);
+
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
 
   const state = {
-    empresa: { nome: '', fantasia: '', doc: '', telefone: '', email: '', endereco: '', cidade: '', logo: '' },
-    cliente: { nome: '', doc: '', telefone: '', email: '', endereco: '' },
+    empresa: { nome: '', fantasia: '', doc: '', telefone: '', email: '', endereco: '', cidade: '', logo: '', logoModo: '', simbolo: '' },
+    cliente: { nome: '', doc: '', telefone: '', email: '', endereco: '', anonimo: false },
     orcamento: { numero: '', emissao: '', validade: '', titulo: '', prazoQtd: '', prazoUnidade: 'dias_corridos', pagamento: '' },
     config: { logoSize: 'padrao', tema: 'institucional' },
     itens: [],
@@ -149,8 +178,43 @@
     return new Date().getFullYear() + '-' + String(seq).padStart(4, '0');
   }
 
+  /* Número editável: dígitos em grupos, com hífen ou barra. Preserva zeros à esquerda. */
+  function numeroValido(valor) {
+    const s = String(valor == null ? '' : valor).trim();
+    return s.length > 0 && s.length <= 16 && /^[0-9]+(?:[-/][0-9]+)*$/.test(s);
+  }
+
+  /* Último grupo de dígitos do número, usado como posição na sequência. */
+  function sequenciaDoNumero(numero) {
+    const grupos = String(numero || '').match(/[0-9]+/g);
+    if (!grupos || !grupos.length) return 0;
+    const n = parseInt(grupos[grupos.length - 1], 10);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  }
+
+  /* Número manual acima da sequência: a próxima sugestão continua depois dele. Nunca retrocede. */
+  function sincronizarSequenciaManual() {
+    // O rascunho pode ter um contador antigo; vale sempre o maior entre o rascunho e o armazenado.
+    const armazenado = seqAtual();
+    const atual = Math.max(Number(state.seqAtual) || 0, armazenado);
+    if (atual > state.seqAtual) state.seqAtual = atual;
+    const usado = sequenciaDoNumero(state.orcamento.numero);
+    if (!usado || usado <= atual) return;
+    state.seqAtual = usado;
+    try {
+      localStorage.setItem(LS_SEQ, String(usado));
+      state.registrado = true;
+      sequenciaDisponivel = true;
+    } catch (e) { sequenciaDisponivel = false; }
+  }
+
   function nomeEmpresa() {
     return state.empresa.fantasia || state.empresa.nome || 'Sua empresa';
+  }
+
+  /* Cliente não identificado: usa o mesmo espaço do cliente no documento. */
+  function clienteAnonimo() {
+    return state.cliente.anonimo === true;
   }
 
   /* Texto do prazo para prévia e PDF. Vazio = prazo não informado. */
@@ -219,6 +283,12 @@
         ['nome', 'fantasia', 'doc', 'telefone', 'email', 'endereco', 'cidade'].forEach((k) => {
           if (typeof dados[k] === 'string') state.empresa[k] = dados[k];
         });
+        if (dados.logoModo === 'proprio' || dados.logoModo === 'simbolo' || dados.logoModo === 'nenhum') {
+          state.empresa.logoModo = dados.logoModo;
+        }
+        if (typeof dados.simbolo === 'string' && SIMBOLO_IDS.indexOf(dados.simbolo) >= 0) {
+          state.empresa.simbolo = dados.simbolo;
+        }
         const logo = typeof dados.logo === 'string' ? dados.logo : '';
         const match = /^data:image\/(png|jpeg|webp|svg\+xml);base64,([A-Za-z0-9+/]+={0,2})$/.exec(logo);
         if (match && logo.length <= 3400000) {
@@ -264,6 +334,7 @@
     $('#acrescimo').value = fmtMoedaInput(state.acrescimo);
     $('#observacoes').value = state.observacoes;
     $('#numeroBadge').textContent = state.orcamento.numero;
+    sincronizarClienteTipo();
     sincronizarConfigUI();
     sincronizarPrazo();
     renderLogo();
@@ -297,6 +368,19 @@
     });
   }
 
+  function sincronizarClienteTipo() {
+    const anonimo = clienteAnonimo();
+    $$('input[name="cliTipo"]').forEach((r) => {
+      r.checked = r.value === (anonimo ? 'anonimo' : 'pessoa');
+      const card = r.closest('.opt-card');
+      if (card) card.classList.toggle('selected', r.checked);
+    });
+    const campos = $('#clienteCampos');
+    const aviso = $('#clienteAnonimoAviso');
+    if (campos) campos.style.display = anonimo ? 'none' : '';
+    if (aviso) aviso.hidden = !anonimo;
+  }
+
   function ligarCampos() {
     Object.keys(CAMPO_EMPRESA).forEach((id) => {
       $('#' + id).addEventListener('input', (e) => {
@@ -311,6 +395,15 @@
         if (step === 5) renderPreview();
       });
     });
+
+    $$('input[name="cliTipo"]').forEach((r) => r.addEventListener('change', () => {
+      if (!r.checked) return;
+      state.cliente.anonimo = r.value === 'anonimo';
+      sincronizarClienteTipo();
+      sincronizarNomeEnvio();
+      agendarRascunho();
+      if (step === 5) renderPreview();
+    }));
     Object.keys(CAMPO_ORC).forEach((id) => {
       $('#' + id).addEventListener('input', (e) => {
         state.orcamento[CAMPO_ORC[id]] = e.target.value;
@@ -325,6 +418,20 @@
       agendarRascunho();
     });
 
+    $('#orcNumero').addEventListener('input', (e) => {
+      state.orcamento.numero = e.target.value;
+      $('#numeroBadge').textContent = e.target.value || '—';
+      agendarRascunho();
+      if (step === 5) renderPreview();
+    });
+    $('#orcNumero').addEventListener('blur', (e) => {
+      const limpo = e.target.value.trim();
+      e.target.value = limpo;
+      state.orcamento.numero = limpo;
+      $('#numeroBadge').textContent = limpo || '—';
+      agendarRascunho();
+    });
+
     $$('input[name="logoSize"]').forEach((r) => r.addEventListener('change', () => {
       state.config.logoSize = r.value;
       sincronizarConfigUI();
@@ -335,6 +442,7 @@
     $$('input[name="tema"]').forEach((r) => r.addEventListener('change', () => {
       state.config.tema = r.value;
       sincronizarConfigUI();
+      renderSimbolos();
       agendarRascunho();
       if (step === 5) renderPreview();
     }));
@@ -431,27 +539,32 @@
   // Uma única rotina valida o formulário inteiro antes de avançar, gerar ou compartilhar.
   function validarFormularioCompleto() {
     limparErros();
+    const semCliente = clienteAnonimo();
     const checks = [
       ['empNome', !!state.empresa.nome.trim(), 'Informe o nome da empresa.'],
       ['empTelefone', !!state.empresa.telefone.trim(), 'Informe o telefone ou WhatsApp.'],
       ['empEmail', emailValido(state.empresa.email), 'Informe um e-mail válido para a empresa.'],
-      ['cliNome', !!state.cliente.nome.trim(), 'Informe o nome do cliente.'],
-      ['cliEmail', emailValido(state.cliente.email), 'Informe um e-mail válido para o cliente.'],
+      ['cliNome', semCliente || !!state.cliente.nome.trim(), 'Informe o nome do cliente.'],
+      ['cliEmail', semCliente || emailValido(state.cliente.email), 'Informe um e-mail válido para o cliente.'],
       ['orcEmissao', dataValida(state.orcamento.emissao), 'Informe uma data de emissão válida.'],
       ['orcValidade', dataValida(state.orcamento.validade), 'Informe uma data de validade válida.'],
       ['orcTitulo', !!state.orcamento.titulo.trim(), 'Informe um título para o orçamento.']
     ];
     if (state.empresa.nome.length > 160) checks[0][1] = false;
-    if (state.cliente.nome.length > 160) checks[3][1] = false;
+    if (!semCliente && state.cliente.nome.length > 160) checks[3][1] = false;
     if (state.orcamento.titulo.length > 240) { checks[7][1] = false; checks[7][2] = 'O título do orçamento deve ter no máximo 240 caracteres.'; }
     if (state.empresa.email.length > 254) checks[2][1] = false;
-    if (state.cliente.email.length > 254) checks[4][1] = false;
+    if (!semCliente && state.cliente.email.length > 254) checks[4][1] = false;
+    if (!numeroValido(state.orcamento.numero)) checks.push(['orcNumero', false, 'Informe um número válido, com até 16 caracteres.']);
     const limites = [
       ['empFantasia', state.empresa.fantasia, 160], ['empDoc', state.empresa.doc, 40], ['empTelefone', state.empresa.telefone, 40],
       ['empEndereco', state.empresa.endereco, 400], ['empCidade', state.empresa.cidade, 120], ['cliDoc', state.cliente.doc, 40],
       ['cliTelefone', state.cliente.telefone, 40], ['cliEndereco', state.cliente.endereco, 400], ['orcPagamento', state.orcamento.pagamento, 1000]
     ];
-    limites.forEach(([id, value, max]) => { if (String(value || '').length > max) { marcar(id, 'Este campo excede o limite de ' + max + ' caracteres.'); checks.push([id, false, '']); } });
+    limites.forEach(([id, value, max]) => {
+      if (semCliente && id.indexOf('cli') === 0) return;
+      if (String(value || '').length > max) { marcar(id, 'Este campo excede o limite de ' + max + ' caracteres.'); checks.push([id, false, '']); }
+    });
     if (dataValida(state.orcamento.emissao) && dataValida(state.orcamento.validade) && state.orcamento.validade < state.orcamento.emissao) {
       checks[6][1] = false; checks[6][2] = 'A validade não pode ser anterior à emissão.';
     }
@@ -515,10 +628,12 @@
       if (!emailValido(state.empresa.email)) { marcar('empEmail', 'Informe um e-mail válido para a empresa.'); ok = false; }
     }
     if (n === 2) {
+      if (clienteAnonimo()) return true;
       if (!state.cliente.nome.trim()) { marcar('cliNome', 'Informe o nome do cliente.'); ok = false; }
       if (!emailValido(state.cliente.email)) { marcar('cliEmail', 'Informe um e-mail válido para o cliente.'); ok = false; }
     }
     if (n === 3) {
+      if (!numeroValido(state.orcamento.numero)) { marcar('orcNumero', 'Informe um número válido, com até 16 caracteres.'); ok = false; }
       if (!dataValida(state.orcamento.emissao)) { marcar('orcEmissao', 'Informe uma data de emissão válida.'); ok = false; }
       if (!dataValida(state.orcamento.validade)) { marcar('orcValidade', 'Informe uma data de validade válida.'); ok = false; }
       if (state.orcamento.emissao && state.orcamento.validade && state.orcamento.validade < state.orcamento.emissao) {
@@ -547,17 +662,75 @@
     return true;
   }
 
-  /* ---------- logo ---------- */
+  /* ---------- logo e símbolos ---------- */
+  function hexRGB(cor) {
+    return '#' + cor.map((n) => Math.max(0, Math.min(255, Number(n) || 0)).toString(16).padStart(2, '0')).join('');
+  }
+
+  function simboloSVG(id) {
+    const item = SIMBOLOS.filter((s) => s.id === id)[0];
+    if (!item) return '';
+    const tema = TEMAS[state.config.tema] || TEMAS.institucional;
+    return item.svg.replace(/__P__/g, hexRGB(tema.primary)).replace(/__A__/g, hexRGB(tema.accent));
+  }
+
+  function simboloDataUrl(id) {
+    const svg = simboloSVG(id);
+    return svg ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) : '';
+  }
+
+  /* Modo efetivo. Sem escolha salva, o logotipo próprio continua valendo. */
+  function modoLogo() {
+    const salvo = state.empresa.logoModo;
+    if (salvo === 'nenhum') return 'nenhum';
+    if (salvo === 'simbolo') return SIMBOLO_IDS.indexOf(state.empresa.simbolo) >= 0 ? 'simbolo' : 'nenhum';
+    return state.empresa.logo ? 'proprio' : 'nenhum';
+  }
+
+  /* Imagem que ocupa o espaço do logotipo no cabeçalho: própria ou símbolo. */
+  function logoAtual() {
+    const modo = modoLogo();
+    if (modo === 'simbolo') return simboloDataUrl(state.empresa.simbolo);
+    if (modo === 'proprio') return state.empresa.logo;
+    return '';
+  }
+
   function renderLogo() {
     const box = $('#logoPreview');
     const remover = $('#btnRemoverLogo');
-    if (state.empresa.logo) {
-      box.innerHTML = '<img src="' + state.empresa.logo + '" alt="Logotipo da empresa">';
-      remover.hidden = false;
-    } else {
-      box.innerHTML = '<span>Sem logotipo</span>';
-      remover.hidden = true;
+    if (box) {
+      if (state.empresa.logo) {
+        box.innerHTML = '<img src="' + state.empresa.logo + '" alt="Logotipo da empresa">';
+        if (remover) remover.hidden = false;
+      } else {
+        box.innerHTML = '<span>Sem logotipo</span>';
+        if (remover) remover.hidden = true;
+      }
     }
+    const modo = state.empresa.logoModo || 'proprio';
+    $$('input[name="logoModo"]').forEach((r) => {
+      r.checked = r.value === modo;
+      const card = r.closest('.opt-card');
+      if (card) card.classList.toggle('selected', r.checked);
+    });
+    const painelProprio = $('#painelLogoProprio');
+    const painelSimbolos = $('#painelSimbolos');
+    if (painelProprio) painelProprio.hidden = modo === 'simbolo' || modo === 'nenhum';
+    if (painelSimbolos) painelSimbolos.hidden = modo !== 'simbolo';
+    renderSimbolos();
+  }
+
+  function renderSimbolos() {
+    const grid = $('#simboloGrid');
+    if (!grid) return;
+    grid.innerHTML = SIMBOLOS.map((s) =>
+      '<button type="button" class="simbolo-card" data-simbolo="' + s.id + '" aria-pressed="' +
+        (modoLogo() === 'simbolo' && state.empresa.simbolo === s.id ? 'true' : 'false') + '">' +
+        '<span class="simbolo-thumb"><img src="' + simboloDataUrl(s.id) + '" alt="Símbolo ' + esc(s.nome) + '"></span>' +
+        '<span class="simbolo-nome">' + esc(s.nome) + '</span>' +
+        '<span class="simbolo-cat">' + esc(s.categoria) + '</span>' +
+      '</button>'
+    ).join('');
   }
 
   function normalizarLogoPersistido() {
@@ -796,9 +969,13 @@
     sheet.classList.remove('theme-institucional', 'theme-executivo', 'theme-moderno');
     sheet.classList.add('theme-' + tema);
     const logoGrande = state.config.logoSize === 'grande';
-    const logo = emp.logo
-      ? '<img src="' + emp.logo + '" alt="Logotipo">'
-      : '<span>' + esc((nomeEmpresa() || 'Sua empresa').slice(0, 2).toUpperCase()) + '</span>';
+    const logoUrl = logoAtual();
+    const logoClasse = 'sh-logo' + (logoGrande ? ' large' : '') + (modoLogo() === 'simbolo' ? ' symbol' : '');
+    const logoBloco = logoUrl
+      ? '<div class="' + logoClasse + '"><img src="' + logoUrl + '" alt="' + (modoLogo() === 'simbolo' ? 'Símbolo FACORA' : 'Logotipo') + '"></div>'
+      : (state.empresa.logoModo === 'nenhum'
+        ? ''
+        : '<div class="' + logoClasse + '"><span>' + esc((nomeEmpresa() || 'Sua empresa').slice(0, 2).toUpperCase()) + '</span></div>');
 
     const linhasEmp = [
       emp.doc ? 'CNPJ/CPF: ' + esc(emp.doc) : '',
@@ -829,7 +1006,7 @@
     sheet.innerHTML = '' +
       '<div class="sh-topline"></div>' +
       '<div class="sh-head">' +
-        '<div class="sh-logo' + (logoGrande ? ' large' : '') + '">' + logo + '</div>' +
+        logoBloco +
         '<div class="sh-company">' +
           '<strong>' + esc(nomeEmpresa()) + '</strong>' +
           linhasEmp.map((l) => '<span>' + l + '</span>').join('') +
@@ -842,9 +1019,11 @@
       '</div>' +
       '<div class="sh-client">' +
         '<em>DADOS DO CLIENTE</em>' +
-        '<strong>' + (esc(cli.nome) || 'Nome do cliente') + '</strong>' +
-        '<p>' + [cli.doc ? 'CPF/CNPJ: ' + esc(cli.doc) : '', cli.telefone ? esc(cli.telefone) : '', cli.email ? esc(cli.email) : ''].filter(Boolean).join(' · ') + '</p>' +
-        '<p>Local da execução: ' + (esc(cli.endereco) || '—') + '</p>' +
+        (clienteAnonimo()
+          ? '<strong>CLIENTE NÃO IDENTIFICADO</strong>'
+          : '<strong>' + (esc(cli.nome) || 'Nome do cliente') + '</strong>' +
+            '<p>' + [cli.doc ? 'CPF/CNPJ: ' + esc(cli.doc) : '', cli.telefone ? esc(cli.telefone) : '', cli.email ? esc(cli.email) : ''].filter(Boolean).join(' · ') + '</p>' +
+            '<p>Local da execução: ' + (esc(cli.endereco) || '—') + '</p>') +
       '</div>' +
       '<div class="sh-section-title">Descrição dos serviços</div>' +
       '<table class="sh-table">' +
@@ -861,7 +1040,7 @@
       '<div class="sh-text">' + condicoes.join('') + '</div>' +
       (state.observacoes.trim() ? '<div class="sh-section-title">Observações</div><div class="sh-text">' + esc(state.observacoes) + '</div>' : '') +
       '<div class="sh-sign">' +
-        '<div><span>CONTRATANTE</span><strong>' + (esc(cli.nome) || 'Nome do cliente') + '</strong></div>' +
+        '<div><span>CONTRATANTE</span><strong>' + (clienteAnonimo() ? '—' : (esc(cli.nome) || 'Nome do cliente')) + '</strong></div>' +
         '<div><span>CONTRATADA</span><strong>' + esc(nomeEmpresa()) + '</strong></div>' +
       '</div>' +
       '<div class="sh-foot"><span>' + esc(nomeEmpresa()) + (emp.telefone ? ' · ' + esc(emp.telefone) : '') + (emp.email ? ' · ' + esc(emp.email) : '') + '</span><span>Prévia do documento</span></div>';
@@ -905,6 +1084,7 @@
     if (typeof window.jspdf === 'undefined') {
       throw new Error('Biblioteca de PDF não carregada.');
     }
+    sincronizarSequenciaManual();
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
     const W = 210, H = 297, M = 14, CW = W - M * 2;
@@ -917,7 +1097,8 @@
     const orc = state.orcamento;
     const calc = calcular();
     const empresaNome = limparTexto(nomeEmpresa());
-    const logo = emp.logo ? await rasterLogo(emp.logo) : null;
+    const logoFonte = logoAtual();
+    const logo = logoFonte ? await rasterLogo(logoFonte) : null;
 
     /* --- cabeçalho --- */
     doc.setFillColor.apply(doc, NAVY);
@@ -997,12 +1178,13 @@
     y += faixaH + 6;
 
     /* --- cliente --- */
+    const semCliente = clienteAnonimo();
     const linhasCli = [];
-    const docCli = [cli.doc ? 'CPF/CNPJ: ' + limparTexto(cli.doc) : '', limparTexto(cli.telefone), limparTexto(cli.email)].filter(Boolean).join('  ·  ');
+    const docCli = semCliente ? '' : [cli.doc ? 'CPF/CNPJ: ' + limparTexto(cli.doc) : '', limparTexto(cli.telefone), limparTexto(cli.email)].filter(Boolean).join('  ·  ');
     if (docCli) linhasCli.push.apply(linhasCli, doc.splitTextToSize(docCli, CW - 10));
-    const clienteNomeLinhas = doc.splitTextToSize(limparTexto(cli.nome) || '-', CW - 10);
+    const clienteNomeLinhas = doc.splitTextToSize(semCliente ? 'CLIENTE NÃO IDENTIFICADO' : (limparTexto(cli.nome) || '-'), CW - 10);
     const local = 'Local da execução: ' + (limparTexto(cli.endereco) || '-');
-    const localLinhas = doc.splitTextToSize(local, CW - 10);
+    const localLinhas = semCliente ? [] : doc.splitTextToSize(local, CW - 10);
     const boxH = 8 + clienteNomeLinhas.length * 4.2 + (linhasCli.length ? 4.4 + linhasCli.length * 4.2 : 0) + localLinhas.length * 4.2 + 2.4;
 
     doc.setFillColor(250, 252, 253);
@@ -1239,7 +1421,7 @@
     /* --- assinaturas: contratante e contratada, centralizadas em colunas iguais --- */
     const colW = (CW - 18) / 2;
     const assinaturas = [
-      { x: M, rotulo: 'CONTRATANTE', nome: limparTexto(cli.nome) || '-' },
+      { x: M, rotulo: 'CONTRATANTE', nome: semCliente ? '-' : (limparTexto(cli.nome) || '-') },
       { x: M + CW - colW, rotulo: 'CONTRATADA', nome: empresaNome || '-' }
     ];
     const nomesAssinatura = assinaturas.map((a) => doc.splitTextToSize(a.nome, colW - 4));
@@ -1283,7 +1465,7 @@
       doc.text('Página ' + p + ' de ' + paginas, W - M, H - 10.5, { align: 'right' });
     }
 
-    const nomeArquivo = ('orcamento-' + limparTexto(orc.numero) + (cli.nome ? '-' + limparTexto(cli.nome) : ''))
+    const nomeArquivo = ('orcamento-' + limparTexto(orc.numero) + (!semCliente && cli.nome ? '-' + limparTexto(cli.nome) : ''))
       .toLowerCase()
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .replace(/[^a-z0-9\-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') + '.pdf';
@@ -1316,6 +1498,7 @@
 
   /* ---------- mensagem e envio pelo WhatsApp ---------- */
   function nomeClienteAtual() {
+    if (clienteAnonimo()) return '';
     return limparTexto(state.cliente.nome).trim();
   }
 
@@ -1455,6 +1638,7 @@
       if (!d || typeof d !== 'object' || !d.cliente || !d.orcamento || !Array.isArray(d.itens)) return false;
       if (d.salvoEm && Date.now() - Number(d.salvoEm) > 30 * 24 * 60 * 60 * 1000) { localStorage.removeItem(LS_DRAFT); return false; }
       Object.assign(state.cliente, d.cliente);
+      state.cliente.anonimo = d.cliente.anonimo === true;
       Object.assign(state.orcamento, d.orcamento);
       if (d.config) Object.assign(state.config, d.config);
       state.itens = d.itens.map((it) => ({
@@ -1476,7 +1660,7 @@
   function descartarRascunho() {
     if (!window.confirm('Descartar o orçamento em andamento? Esta ação não pode ser desfeita.')) return;
     try { localStorage.removeItem(LS_DRAFT); } catch (e) { /* ignore */ }
-    state.cliente = { nome: '', doc: '', telefone: '', email: '', endereco: '' };
+    state.cliente = { nome: '', doc: '', telefone: '', email: '', endereco: '', anonimo: false };
     state.orcamento = { numero: '', emissao: hojeISO(), validade: addDiasISO(hojeISO(), 30), titulo: '', prazoQtd: '', prazoUnidade: 'dias_corridos', pagamento: '' };
     state.itens = [novoItem()]; state.desconto = { tipo: 'percent', valor: 0 };
     state.acrescimo = 0; state.observacoes = ''; state.envio = { modelo: 'profissional', texto: '', nome: '' };
@@ -1564,7 +1748,7 @@
       state.itens.some((it) => String(it.descricao || '').trim() || Number(it.qtd) !== 1 || Number(it.valor) !== 0) ||
       !!state.orcamento.titulo.trim() || !!state.orcamento.pagamento.trim() || !!state.observacoes.trim();
     if (temDados && !window.confirm('Começar um novo orçamento? Os dados do cliente e os serviços atuais serão apagados. Os dados da empresa ficam salvos.')) return;
-    state.cliente = { nome: '', doc: '', telefone: '', email: '', endereco: '' };
+    state.cliente = { nome: '', doc: '', telefone: '', email: '', endereco: '', anonimo: false };
     state.orcamento = {
       numero: '', emissao: hojeISO(), validade: addDiasISO(hojeISO(), 30),
       titulo: '', prazoQtd: '', prazoUnidade: 'dias_corridos', pagamento: ''
@@ -1688,6 +1872,30 @@
       if (e.key === 'Escape') fecharWhats();
     });
     window.addEventListener('pagehide', salvarRascunho);
+
+    $$('input[name="logoModo"]').forEach((r) => r.addEventListener('change', () => {
+      if (!r.checked) return;
+      state.empresa.logoModo = r.value;
+      if (r.value === 'simbolo' && SIMBOLO_IDS.indexOf(state.empresa.simbolo) < 0) {
+        state.empresa.simbolo = SIMBOLOS[0].id;
+      }
+      renderLogo();
+      salvarEmpresa();
+      if (step === 5) renderPreview();
+    }));
+
+    const gradeSimbolos = $('#simboloGrid');
+    if (gradeSimbolos) gradeSimbolos.addEventListener('click', (e) => {
+      const alvo = e.target.closest('[data-simbolo]');
+      if (!alvo) return;
+      state.empresa.simbolo = alvo.dataset.simbolo;
+      state.empresa.logoModo = 'simbolo';
+      renderLogo();
+      salvarEmpresa();
+      if (step === 5) renderPreview();
+      const escolhido = SIMBOLOS.filter((s) => s.id === state.empresa.simbolo)[0];
+      if (escolhido) toast('Símbolo ' + escolhido.nome + ' selecionado.');
+    });
 
     $('#btnLogo').addEventListener('click', () => $('#logoInput').click());
     $('#logoInput').addEventListener('change', (e) => {

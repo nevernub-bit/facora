@@ -323,8 +323,23 @@
                 <input id="empCidade" type="text" placeholder="São Paulo - SP">
               </div>
               <div class="field col-12">
-                <label for="logoInput">Logotipo da empresa</label>
-                <div class="logo-upload">
+                <label>Identificação visual no documento</label>
+                <div class="opt-cards opt-cards-3 logo-mode" role="radiogroup" aria-label="Identificação visual no documento">
+                  <label class="opt-card">
+                    <input type="radio" name="logoModo" value="proprio">
+                    <span class="opt-text"><strong>Enviar meu logotipo</strong><em>Usa a imagem enviada por você.</em></span>
+                  </label>
+                  <label class="opt-card">
+                    <input type="radio" name="logoModo" value="simbolo">
+                    <span class="opt-text"><strong>Escolher um símbolo FACORA</strong><em>Biblioteca de símbolos prontos.</em></span>
+                  </label>
+                  <label class="opt-card">
+                    <input type="radio" name="logoModo" value="nenhum">
+                    <span class="opt-text"><strong>Sem logotipo</strong><em>O documento não mostra imagem no cabeçalho.</em></span>
+                  </label>
+                </div>
+
+                <div class="logo-upload" id="painelLogoProprio">
                   <div class="logo-preview" id="logoPreview"><span>Sem logotipo</span></div>
                   <div class="logo-actions">
                     <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
@@ -332,6 +347,11 @@
                     <button type="button" class="btn btn-ghost btn-sm" id="btnRemoverLogo" hidden>Remover</button>
                     <p class="hint">PNG, JPG ou SVG. Use preferencialmente imagem com fundo transparente.</p>
                   </div>
+                </div>
+
+                <div class="logo-library" id="painelSimbolos" hidden>
+                  <p class="hint" id="simboloHint">Símbolos originais da FACORA. O símbolo escolhido usa o mesmo espaço do logotipo no cabeçalho do PDF.</p>
+                  <div class="simbolo-grid" id="simboloGrid" role="group" aria-label="Símbolos FACORA"></div>
                 </div>
               </div>
             </div>
@@ -343,9 +363,21 @@
           <div class="card">
             <div class="card-head">
               <h2>Dados do cliente</h2>
-              <p>Informe quem recebe a proposta. Só o nome é obrigatório.</p>
+              <p>Informe quem recebe a proposta ou siga sem identificar o cliente.</p>
             </div>
-            <div class="grid">
+
+            <div class="opt-cards opt-cards-2 client-mode" role="radiogroup" aria-label="Identificação do cliente">
+              <label class="opt-card">
+                <input type="radio" name="cliTipo" value="pessoa">
+                <span class="opt-text"><strong>Pessoa / Empresa</strong><em>Informe nome, contato e local da execução.</em></span>
+              </label>
+              <label class="opt-card">
+                <input type="radio" name="cliTipo" value="anonimo">
+                <span class="opt-text"><strong>Cliente não identificado</strong><em>O documento mostra “CLIENTE NÃO IDENTIFICADO”.</em></span>
+              </label>
+            </div>
+
+            <div class="grid" id="clienteCampos">
               <div class="field col-6">
                 <label for="cliNome">Nome do cliente ou empresa <span class="req">*</span></label>
                 <input id="cliNome" type="text" placeholder="Mariana Souza">
@@ -369,6 +401,8 @@
                 <input id="cliEndereco" type="text" placeholder="Rua Harmonia, 340 — Vila Madalena, São Paulo - SP">
               </div>
             </div>
+
+            <p class="hint" id="clienteAnonimoAviso" hidden>Os campos de identificação ficam ocultos. O documento sai com “CLIENTE NÃO IDENTIFICADO” no lugar dos dados do cliente.</p>
           </div>
         </section>
 
@@ -377,12 +411,14 @@
           <div class="card">
             <div class="card-head">
               <h2>Informações do orçamento</h2>
-              <p>O número é gerado automaticamente. Ajuste as datas se precisar.</p>
+              <p>Ajuste o número e as datas se precisar.</p>
             </div>
             <div class="grid">
               <div class="field col-4">
                 <label for="orcNumero">Número do orçamento</label>
-                <input id="orcNumero" type="text" readonly class="readonly">
+                <input id="orcNumero" type="text" inputmode="numeric" maxlength="16" autocomplete="off" placeholder="2026-0001">
+                <small class="error" data-error-for="orcNumero"></small>
+                <small class="hint">Sugerido automaticamente. Edite se precisar.</small>
               </div>
               <div class="field col-4">
                 <label for="orcEmissao">Data de emissão <span class="req">*</span></label>
